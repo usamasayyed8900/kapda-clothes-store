@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>KAPDA. Clothes Store</title>
+<style>body{font-family:system-ui;margin:2rem;background:#111;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}.card{background:#222;padding:1rem;border-radius:12px}button{background:#ff5a00;color:#fff;border:0;padding:.5rem 1rem;border-radius:8px}</style></head>
+<body><h1>KAPDA. — Pehno. Ghumo. Chamko.</h1><p>3D clothes store by Abdulla Usama Sayyed. Free delivery over ₹999, COD available.</p>
+<input id="q" placeholder="Search clothes..."><div class="grid" id="grid"></div>
+<script>
+let products=[];const grid=document.getElementById('grid');
+function render(list){grid.innerHTML=list.map(p=>`<div class="card"><h3>${p.name}</h3><p>${p.category}</p><b>₹${p.price}</b><p>Sizes: ${p.sizes.join(', ')}</p><button onclick="alert('Added: ${p.name}')">Add to Bag</button></div>`).join('')}
+fetch('/api/products').then(r=>r.json()).then(d=>{products=d;render(d)});
+document.getElementById('q').oninput=e=>render(products.filter(p=>p.name.toLowerCase().includes(e.target.value.toLowerCase())));
+</script></body></html>
